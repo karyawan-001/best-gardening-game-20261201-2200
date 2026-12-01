@@ -1,10 +1,12 @@
 # Kebun Mentari — Kebun Empat Musim
 
-[![make.fun](https://make.fun/badge/best-gardening-game-20261201-2200.svg)](https://make.fun/c/best-gardening-game-20261201-2200)
+[![make.fun · best-gardening-game-20261201-2200](https://make.fun/badge/best-gardening-game-20261201-2200.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200?utm_source=github&utm_medium=readme&utm_campaign=best-gardening-game-20261201-2200)
+[![rank](https://make.fun/badge/best-gardening-game-20261201-2200/karyawan-001/best-gardening-game-20261201-2200/rank.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-gardening-game-20261201-2200)
+[![reward](https://make.fun/badge/best-gardening-game-20261201-2200/karyawan-001/best-gardening-game-20261201-2200/reward.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200?utm_source=github&utm_medium=readme&utm_campaign=best-gardening-game-20261201-2200)
+
+Entry for the make.fun bounty — referral: https://make.fun/r/7n7dapse
 
 A complete, original gardening game for make.fun's **best-gardening-game-20261201-2200** bounty. It runs offline in a desktop browser from static files — no build step, no network requests.
-
-> Draft note: the repository rank/reward badges (`rank.svg` / `reward.svg`) are added once the GitHub repository for this entry is created and approved.
 
 ## Play
 
