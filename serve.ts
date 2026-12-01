@@ -1,0 +1,43 @@
+// serve.ts — a tiny static server for play-testing Kebun Mentari locally.
+// Serves game/ at http://localhost:8080 (open game/index.html in desktop
+// Chrome). Standard library only; no dependency to install.
+//
+// Run:  node serve.ts   (then open http://localhost:8080)
+
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(fileURLToPath(new URL('.', import.meta.url)), 'game');
+const port = Number(process.env.PORT || 8080);
+
+const TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+};
+
+const server = createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url || '/', 'http://localhost');
+    let rel = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
+    const file = normalize(join(root, rel));
+    if (!file.startsWith(root)) { res.writeHead(403); res.end('forbidden'); return; }
+    const data = await readFile(file);
+    res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream' });
+    res.end(data);
+  } catch {
+    res.writeHead(404);
+    res.end('not found');
+  }
+});
+
+server.listen(port, () => {
+  console.log('Kebun Mentari at http://localhost:' + port + '  (Ctrl+C to stop)');
+});
